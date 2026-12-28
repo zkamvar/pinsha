@@ -10,7 +10,6 @@ Description: Harden your 'GitHub' workflow security by pinning your third-party
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Suggests: 
     testthat (>= 3.0.0),
     withr
@@ -22,3 +21,4 @@ Imports:
     memoise
 URL: https://github.com/zkamvar/pinsha
 BugReports: https://github.com/zkamvar/pinsha/issues
+Config/roxygen2/version: 8.1.2

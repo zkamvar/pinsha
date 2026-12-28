@@ -4,6 +4,7 @@ looks_like_sha <- function(sha) {
 
 parse_action <- function(action) {
   parts <- strsplit(action, "/")[[1]]
+  ver <- strsplit(action, "#")[[1]][2]
   repo <- sub("[@].*", "", sprintf("%s/%s", parts[1], parts[2]))
   action_version <- strsplit(parts[length(parts)], "@")[[1]]
   if (length(parts) > 2) {
@@ -13,6 +14,5 @@ parse_action <- function(action) {
   }
 
   ref <- sub("\\s*[#].*$", "", action_version[2])
-  list(full = full, repo = repo, ref = ref)
+  list(full = full, repo = repo, ref = ref, version = ver)
 }
-
