@@ -15,36 +15,47 @@ test_that("SHAs look like SHAs", {
 })
 
 
-
 test_that("parse_action can parse an action", {
-  expect_equal(parse_action("JamesIves/github-pages-action@v4.6.1"),
+  expect_equal(
+    parse_action("JamesIves/github-pages-action@v4.6.1"),
     list(
       full = "JamesIves/github-pages-action",
       repo = "JamesIves/github-pages-action",
-      ref = "v4.6.1"
+      ref = "v4.6.1",
+      version = NA_character_
     )
   )
-  expect_equal(parse_action("r-lib/actions/check-r-package@v2"),
+  expect_equal(
+    parse_action("r-lib/actions/check-r-package@v2"),
     list(
       full = "r-lib/actions/check-r-package",
       repo = "r-lib/actions",
-      ref = "v2"
+      ref = "v2",
+      version = NA_character_
     )
   )
-  expect_equal(parse_action("carpentries/actions/comment-diff@main"),
+  expect_equal(
+    parse_action("carpentries/actions/comment-diff@main"),
     list(
       full = "carpentries/actions/comment-diff",
       repo = "carpentries/actions",
-      ref = "main"
+      ref = "main",
+      version = NA_character_
     )
   )
-  expect_equal(parse_action("carpentries/actions/comment-diff"),
+  expect_equal(
+    parse_action("carpentries/actions/comment-diff"),
     list(
       full = "carpentries/actions/comment-diff",
       repo = "carpentries/actions",
-      ref = NA_character_
+      ref = NA_character_,
+      version = NA_character_
     )
   )
-
 })
 
+# r-lib/actions/setup-pandoc@bd49c52ffe281809afa6f0fecbf37483c5dd0b93 #v2.11.3
+# r-lib/actions/setup-r@bd49c52ffe281809afa6f0fecbf37483c5dd0b93 #v2.11.3
+# r-lib/actions/setup-tinytex@bd49c52ffe281809afa6f0fecbf37483c5dd0b93 #v2.11.3
+# r-lib/actions/setup-r-dependencies@bd49c52ffe281809afa6f0fecbf37483c5dd0b93 #v2.11.3
+# r-lib/actions/check-r-package@bd49c52ffe281809afa6f0fecbf37483c5dd0b93 #v2.11.3

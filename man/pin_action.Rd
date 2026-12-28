@@ -2,13 +2,27 @@
 % Please edit documentation in R/pin.R
 \name{pin_action}
 \alias{pin_action}
+\alias{update_action}
 \title{Pin an individual action to its corresponding SHA}
 \usage{
 pin_action(action = "r-lib/actions/check-r-package@v2")
+
+update_action(action = "r-lib/actions/check-r-package@v2", bump = NULL)
 }
 \arguments{
 \item{action}{the action written with github syntax that contains at least
 the github user, repo, and tag}
+
+\item{bump}{the version to bump. If this is NULL (default), it uses the
+parsed version string from the file itself, which can be useful if you
+want to modify a single action by editing the file and then running
+\code{update()}. Otherwise, you can either specify a numeric version or use one
+of the following:
+\itemize{
+\item major: the latest version on github
+\item minor: the latest minor version on github with the same major version
+\item patch: the latest patch version
+}}
 }
 \value{
 the same action with an SHA and a comment that indicates the tag
@@ -22,4 +36,10 @@ Pin an individual action to its corresponding SHA
 pin_action("r-lib/actions/check-r-package@v2")
 # pin the latest release
 pin_action("docker/login-action")
+\dontrun{
+tt <- "r-lib/actions/setup-tinytex@bd49c52ffe281809afa6f0fecbf37483c5dd0b93 #v2.11.3"
+update_action(tt, bump = "patch")
+update_action(tt, bump = "minor")
+update_action(tt, bump = "2.14.1")
+}
 }

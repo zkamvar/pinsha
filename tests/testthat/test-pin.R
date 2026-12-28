@@ -1,4 +1,3 @@
-
 test_that("pin_action() works for an r-lib action", {
   skip_if_offline()
   expected <- "r-lib/actions/check-r-package@14a7e741c1cb130261263aa1593718ba42cf443b #v2.11.2"
@@ -70,8 +69,16 @@ test_that("pin_action_workflow() will update an individual workflow", {
 
 test_that("pin_find_actions() will find all of the actions in the workflow", {
   workflow <- test_path("testdata", "R-CMD-check.yaml")
-  r_actions <- c("setup-pandoc", "setup-r", "setup-r-dependencies", "check-r-package")
-  expected <- c("actions/checkout@v4", paste0("r-lib/actions/", r_actions, "@v2"))
+  r_actions <- c(
+    "setup-pandoc",
+    "setup-r",
+    "setup-r-dependencies",
+    "check-r-package"
+  )
+  expected <- c(
+    "actions/checkout@v4",
+    paste0("r-lib/actions/", r_actions, "@v2")
+  )
 
   expect_equal(pin_find_actions(workflow), expected[-1])
   expect_equal(pin_find_actions(workflow, include_official = TRUE), expected)
@@ -89,12 +96,13 @@ test_that("pin() will pin all workflows", {
   temp <- withr::local_tempdir()
   file.copy(path, temp, recursive = TRUE)
   suppressMessages({
-    expect_message(pin(file.path(temp, "workflows"), write = TRUE), 
+    expect_message(
+      pin(file.path(temp, "workflows"), write = TRUE),
       "Found 3 workflows"
     )
   })
   newpath <- file.path(temp, "workflows", "R-CMD-check.yaml")
-  # workflow files are not equal 
+  # workflow files are not equal
   old <- readLines(fs::path(path, "R-CMD-check.yaml"))
   new <- readLines(newpath)
   expect_failure(expect_equal(old, new))
@@ -103,7 +111,7 @@ test_that("pin() will pin all workflows", {
   refs <- unique(vapply(actions, function(x) parse_action(x)$ref, character(1)))
   expect_equal(refs, c("v4", "14a7e741c1cb130261263aa1593718ba42cf443b"))
   newpath <- file.path(temp, "workflows", "test-coverage.yaml")
-  # workflow files are not equal 
+  # workflow files are not equal
   old <- readLines(fs::path(path, "test-coverage.yaml"))
   new <- readLines(newpath)
   expect_failure(expect_equal(old, new))
@@ -112,7 +120,3 @@ test_that("pin() will pin all workflows", {
   refs <- unique(vapply(actions, function(x) parse_action(x)$ref, character(1)))
   expect_equal(refs, c("v4", "14a7e741c1cb130261263aa1593718ba42cf443b", "v5"))
 })
-
-
-
-

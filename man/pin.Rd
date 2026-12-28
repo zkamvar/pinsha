@@ -2,11 +2,19 @@
 % Please edit documentation in R/pin.R
 \name{pin}
 \alias{pin}
+\alias{pin_update}
 \title{Automatically pin all actions to their expected hashes in your GitHub workflows}
 \usage{
 pin(
   workflows = ".github/workflows",
   include_official = FALSE,
+  write = FALSE,
+  verbose = TRUE
+)
+
+pin_update(
+  workflows = ".github/workflows",
+  bump = "major",
   write = FALSE,
   verbose = TRUE
 )
@@ -20,6 +28,8 @@ pin(
 
 \item{verbose}{when \code{TRUE} (default), write out progress for each file. Set to \code{FALSE}
 to suppress all but error messages}
+
+\item{bump}{what to bump across actions. Defaults to "major".}
 }
 \value{
 nothing. Used for its side-effect
@@ -28,7 +38,7 @@ nothing. Used for its side-effect
 Automatically pin all actions to their expected hashes in your GitHub workflows
 }
 \examples{
-\dontshow{if (requireNamespace("withr", silently = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (requireNamespace("withr", silently = TRUE)) withAutoprint(\{ # examplesIf}
 tmp <- withr::local_tempdir()
 workflows <- fs::path(tmp, ".github", "workflows")
 fs::dir_copy(system.file("workflows", package = "pinsha"), workflows)
