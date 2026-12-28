@@ -36,8 +36,10 @@ Pin an individual action to its corresponding SHA
 pin_action("r-lib/actions/check-r-package@v2")
 # pin the latest release
 pin_action("docker/login-action")
+\dontrun{
 tt <- "r-lib/actions/setup-tinytex@bd49c52ffe281809afa6f0fecbf37483c5dd0b93 #v2.11.3"
 update_action(tt, bump = "patch")
 update_action(tt, bump = "minor")
-update_action(tt, bump = "2.14.2")
+update_action(tt, bump = "2.14.1")
+}
 }
